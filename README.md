@@ -1,19 +1,32 @@
 # Adafruit Bluetooth DFU entry for ZMK
 
 A local key chord starts the Adafruit Bluetooth DFU bootloader on nRF52840.
-The peripheral handles its own keys, so it can enter DFU independently of
-the central. The existing USB bootloader behavior remains available.
+Each half of a split keyboard handles its own chord, so a peripheral can
+enter DFU while disconnected from the central.
 
-Include this module in `ZMK_EXTRA_MODULES` and add an overlay with
-`EXTRA_DTC_OVERLAY_FILE`. The `nxtkb,adafruit-ble-dfu` binding takes
-transformed `key-positions`, optional `peripheral-key-positions`, and
-optional `hold-ms` (default 2000).
+## Requirements
 
-Sweep Pro and Ferris Sweep provide their overlays in `config/sweep.overlay`
-and `config/cradio.overlay`, respectively.
-On their factory layouts, hold the physical Q/W/E positions on the left,
-or I/O/P on the right.
+ZMK on nRF52840 with an installed Adafruit bootloader that supports Bluetooth
+DFU entry through `GPREGRET` value `0xA8`.
 
-Use the firmware CI artifacts from the matching version tag for a release.
-The tagged build checks that every application variant enables this module.
-Publish the UF2 files under their canonical names.
+## Configuration
+
+Add this repository to your west manifest or include its checkout in
+`ZMK_EXTRA_MODULES`. Add one node to the devicetree overlay for your build:
+
+```dts
+/ {
+    adafruit_ble_dfu {
+        compatible = "nxtkb,adafruit-ble-dfu";
+        key-positions = <0 1 2>;
+        peripheral-key-positions = <7 8 9>;
+    };
+};
+```
+
+Replace the example values with transformed key positions for your layout.
+`key-positions` applies by default. The optional
+`peripheral-key-positions` overrides it on a split peripheral.
+
+Hold all configured keys for two seconds to enter DFU. Set `hold-ms` to
+change the hold time.
