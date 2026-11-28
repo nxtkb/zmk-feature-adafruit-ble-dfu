@@ -1,0 +1,1 @@
+target_sources_ifdef(CONFIG_NXTKB_ADAFRUIT_BLE_DFU app PRIVATE src/adafruit_ble_dfu.c)

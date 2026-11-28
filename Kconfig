@@ -1,0 +1,4 @@
+config NXTKB_ADAFRUIT_BLE_DFU
+    bool
+    default y
+    depends on SOC_NRF52840 && DT_HAS_NXTKB_ADAFRUIT_BLE_DFU_ENABLED

@@ -1,0 +1,6 @@
+name: zmk-feature-adafruit-ble-dfu
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .

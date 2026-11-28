@@ -1,0 +1,16 @@
+description: Local key chord that enters the Adafruit nRF52 Bluetooth DFU bootloader
+compatible: "nxtkb,adafruit-ble-dfu"
+include: base.yaml
+
+properties:
+  key-positions:
+    type: array
+    required: true
+    description: Transformed key positions on the central or standalone keyboard.
+  peripheral-key-positions:
+    type: array
+    description: Override the chord on a split peripheral when provided.
+  hold-ms:
+    type: int
+    default: 2000
+    description: Time to hold all chord keys before entering DFU.
